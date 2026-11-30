@@ -37,3 +37,14 @@ it('merges the four short admission notices into one roundup', function () {
     expect(Post::where('slug', 'china-university-application-deadlines-2027-intakes')->value('status'))->toBe('published')
         ->and(Post::where('slug', 'nuist-september-2027-applications-close-30-april')->value('status'))->toBe('draft');
 });
+
+it('publishes the CSCA entrance test guide with the official dates and no invented fee', function () {
+    seedAllArticles($this);
+
+    $post = Post::where('slug', 'csca-exam-china-entrance-test-international-students')->firstOrFail();
+
+    expect($post->status)->toBe('published')
+        ->and(mb_strlen($post->title))->toBeLessThanOrEqual(60)
+        ->and($post->body)->toContain('19&ndash;20 December 2026')->toContain('26&ndash;27 June 2027')->toContain('Frequently asked questions')
+        ->and($post->body)->not->toMatch('/\b(450|700)\s*(CNY|RMB|yuan)/i');
+});

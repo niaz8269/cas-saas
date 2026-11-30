@@ -499,6 +499,72 @@ class SeoArticlesSeeder extends Seeder
                     ])
                     .self::CHECKED.self::CTA,
             ],
+
+            // 12 ─ CSCA entrance test
+            [
+                'slug' => 'csca-exam-china-entrance-test-international-students',
+                'title' => 'CSCA Exam 2026–27: Dates, Subjects and How to Register',
+                'excerpt' => 'The CSCA is the new China Scholastic Competency Assessment for international undergraduate applicants. Test dates to June 2027, subjects, who takes which, how to register, and what the time zones mean for you.',
+                'category' => 'Study in China',
+                'date' => '2026-11-30 09:00:00',
+                'cover' => $this->cover($a(10)),
+                'body' => '<p>If you plan to start a bachelor&rsquo;s degree in China, there is a new test to know about: the <strong>China Scholastic Competency Assessment (CSCA)</strong>. It is run by the China Scholarship Council, and Chinese universities use the scores in admissions and scholarship decisions. This guide explains the test using the information published on the official site, <a href="https://csca.cn/home" rel="noopener">csca.cn</a>, as read on 30 November 2026.</p>'
+                    .$this->summary([
+                        'The CSCA is a standardized test for international students who plan to study for an undergraduate degree in China. More than 300 institutions accept it.',
+                        'It has five subjects: Professional Chinese (humanities or STEM version), Mathematics, Physics and Chemistry.',
+                        'Test dates run from December 2026 to June 2027, and registration is only on the official site.',
+                        'Most tests are taken at home online, so the time difference matters: a table below converts the published times.',
+                    ])
+                    .$this->figure($a(10), 'Where CSCA scores are used')
+                    .'<h2>What the CSCA is</h2><p>The official site describes the CSCA as a standardized test for international students who plan to pursue undergraduate degrees in China. It assesses language proficiency and academic readiness. It was developed with experts from Chinese universities, and the scores are an important reference for undergraduate admissions and scholarship evaluations.</p>'
+                    .'<p>Press coverage, including <a href="https://www.timeshighereducation.com/news/china-aims-quality-overseas-students-admissions-exam" rel="noopener">Times Higher Education</a>, reports that the test is compulsory for Chinese Government Scholarship applicants from 2026/27 and is expected to become mandatory for all international undergraduate applicants in the coming years. Do not rely on that: ask each university you apply to whether it requires the CSCA for your programme, including medicine and other subjects.</p>'
+                    .'<h2>The five test subjects</h2><table><thead><tr><th>Subject</th><th>Test language</th><th>Length</th><th>Questions</th><th>Score</th></tr></thead><tbody>'
+                    .'<tr><td>Professional Chinese (Humanities)</td><td>Chinese</td><td>90 min</td><td>80 multiple choice</td><td>0&ndash;100</td></tr>'
+                    .'<tr><td>Professional Chinese (STEM)</td><td>Chinese</td><td>90 min</td><td>80 multiple choice</td><td>0&ndash;100</td></tr>'
+                    .'<tr><td>Mathematics</td><td>Chinese or English</td><td>60 min</td><td>48 multiple choice</td><td>0&ndash;100</td></tr>'
+                    .'<tr><td>Physics</td><td>Chinese or English</td><td>60 min</td><td>48 multiple choice</td><td>0&ndash;100</td></tr>'
+                    .'<tr><td>Chemistry</td><td>Chinese or English</td><td>60 min</td><td>48 multiple choice</td><td>0&ndash;100</td></tr>'
+                    .'</tbody></table><p>Mathematics, Physics and Chemistry can be taken in Chinese or English. Choose the language your intended university asks for.</p>'
+                    .'<h2>Which subjects do you need?</h2><ul>'
+                    .'<li><strong>Applying for an undergraduate programme under the Chinese Government Scholarship:</strong> Mathematics and Professional Chinese are required. Physics and Chemistry are optional, so check whether your university and major ask for them. Choose the Humanities or STEM version of Professional Chinese to match your major.</li>'
+                    .'<li><strong>Applying without the Chinese Government Scholarship:</strong> Mathematics is required. Professional Chinese is mandatory for Chinese-taught programmes. Physics and Chemistry are optional unless your university and major require them.</li></ul>'
+                    .'<p>The official site says the eligible institutions for the Government Scholarship route are the universities announced on Campus China. Always confirm the exact subjects with the admissions office of your programme before you register.</p>'
+                    .'<h2>Test dates from December 2026 to June 2027</h2><table><thead><tr><th>Test dates</th><th>Registration</th></tr></thead><tbody>'
+                    .'<tr><td>19&ndash;20 December 2026</td><td>25 November 2026, 15:00 to 2 December 2026, 23:59 (Beijing time)</td></tr>'
+                    .'<tr><td>23&ndash;24 January 2027</td><td>Not yet open when we checked</td></tr>'
+                    .'<tr><td>13&ndash;14 March 2027</td><td>Not yet open when we checked</td></tr>'
+                    .'<tr><td>24&ndash;25 April 2027</td><td>Not yet open when we checked</td></tr>'
+                    .'<tr><td>26&ndash;27 June 2027</td><td>Not yet open when we checked</td></tr>'
+                    .'</tbody></table><p>Each sitting is held over two days. All times on the official site are in Beijing time (UTC+8). If you miss a registration window, plan for the next sitting and check your university&rsquo;s application deadline against its results date, because a late score can cost you a place.</p>'
+                    .'<h2>Home-based online or at a test centre</h2><p>The official site says the CSCA is mainly delivered as a home-based online test, taken on your own computer. Computer-based tests at designated test centres exist as well, and onsite centres are being set up gradually in key source countries and regions. The site has a separate candidate guide for each format, so read the one that matches your registration. The test centre search on the site needs a login, so we do not list centres here.</p>'
+                    .'<h2>Time zones: what the published times mean where you live</h2><p>The official November session times are: Day 1, Professional Chinese 14:00&ndash;15:30 and Mathematics 17:00&ndash;18:00; Day 2, Physics 14:00&ndash;15:00 and Chemistry 16:30&ndash;17:30, all Beijing time. The site says specific times follow each session&rsquo;s own schedule, so use this table only as a guide for planning and check your own session. The conversions below are for December, using standard time (UTC+8 for Beijing).</p>'
+                    .'<table><thead><tr><th>Beijing time</th><th>UK (GMT)</th><th>US and Canada East (EST)</th><th>US and Canada West (PST)</th><th>Australia East (AEDT)</th></tr></thead><tbody>'
+                    .'<tr><td>14:00</td><td>06:00</td><td>01:00</td><td>22:00 (previous day)</td><td>17:00</td></tr>'
+                    .'<tr><td>16:30</td><td>08:30</td><td>03:30</td><td>00:30</td><td>19:30</td></tr>'
+                    .'<tr><td>17:00</td><td>09:00</td><td>04:00</td><td>01:00</td><td>20:00</td></tr>'
+                    .'</tbody></table><p>For students in North America the test falls in the middle of the night. Plan sleep, a quiet room and a reliable internet connection well ahead, and ask whether a test centre in your region offers a more convenient slot.</p>'
+                    .'<h2>How to register</h2><ol>'
+                    .'<li>Confirm the test dates, format and, if relevant, the test centre.</li>'
+                    .'<li>Prepare a valid government-issued ID, a passport-style digital photo and a payment method.</li>'
+                    .'<li>Create an account on csca.cn. Each email address can register one candidate only, so use your own details.</li>'
+                    .'<li>Register, book your test and pay online.</li></ol>'
+                    .'<p>The site accepts Visa or Mastercard credit, debit and prepaid cards issued outside Mainland China (international payments must be switched on), WeChat Pay and Alipay. The public pages do not state the fee, so check the amount on the site when you book. Test support is at support@csca.cn.</p>'
+                    .'<h2>Beware unofficial registration sites</h2><p>Register only on the official CSCA site. Be careful of anyone who offers to register for you for an extra fee or asks for your password. A legitimate agency can explain the steps, but you should create and control your own account.</p>'
+                    .'<h2>What to do next</h2><ul>'
+                    .'<li>Ask each university and programme whether the CSCA is required and which subjects it needs.</li>'
+                    .'<li>Match your sitting to the application deadline: see the <a href="/site/news/china-university-application-deadlines-2027-intakes">application deadlines for 2027 intakes</a>.</li>'
+                    .'<li>If you want a scholarship, read <a href="/site/news/scholarships-in-china-2027-how-to-find-and-apply">how to find and apply for scholarships</a> and the <a href="/site/news/csc-scholarship-checklist-documents-and-timeline">CSC checklist</a>.</li>'
+                    .'<li>Plan your visa after admission with the <a href="/site/news/china-x1-student-visa-guide">X1 visa guide</a>.</li></ul>'
+                    .$this->faq([
+                        ['Who has to take the CSCA?', 'The official site presents it as the test for international students who plan to study for an undergraduate degree in China. Whether it is required depends on your route and university, so confirm with the university. Reports say it is compulsory for Chinese Government Scholarship undergraduate applicants from 2026/27.'],
+                        ['Can I take the test in English?', 'Mathematics, Physics and Chemistry can be taken in Chinese or English. Professional Chinese is taken in Chinese.'],
+                        ['How many times a year is it held?', 'The official schedule lists sittings in December 2026, January, March, April and June 2027. Each sitting is held over two days, and the site also describes sessions in November.'],
+                        ['Where do I register?', 'Only on the official CSCA site, csca.cn. Create your own account, book a session and pay online.'],
+                        ['How much does it cost, and how long is a score valid?', 'The public pages we read do not state the fee or the validity period. Check them on csca.cn when you register, and ask your university whether it accepts older scores.'],
+                    ])
+                    .'<p><em>Information checked on the official CSCA site (csca.cn) on 30 November 2026. Dates, subjects and rules can change, so confirm the details for your session on the site and with your university.</em></p>'
+                    .self::CTA,
+            ],
         ];
     }
 }
