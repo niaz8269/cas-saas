@@ -21,6 +21,8 @@ return [
         'Dalian Medical University' => 'https://dmu.cas.moe',
         'Xinjiang Medical University' => 'https://xjmu.online',
         'XJMU' => 'https://xjmu.online',
+        // The official CSCA exam site: every plain mention of its address links to it.
+        'csca.cn' => 'https://csca.cn',
     ],
 
     // Posts whose address changed: old slug => new slug (the old address answers with a permanent redirect).
