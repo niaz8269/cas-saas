@@ -62,3 +62,12 @@ it('serves the "every program" topics and keeps BDS facts to bachelor programs',
     getJson('/api/v1/public/topics/study-in-china-for-pakistani-students')->assertOk()->assertJsonPath('data.facts.programs', 2);
     getJson('/api/v1/public/topics/bds-in-china')->assertOk()->assertJsonPath('data.facts.programs', 1);
 });
+
+it('serves a study-in-China page for every tier-1 audience with the CSCA time-zone note', function (string $slug) {
+    config(['seo.site_url' => 'https://cas.moe', 'seo.page_cache_seconds' => 0]);
+
+    $this->get('/site/'.$slug)->assertOk()->assertSee('CSCA test and your time zone', false)->assertSee('X1 visa', false);
+})->with([
+    'study-in-china-for-us-students', 'study-in-china-for-uk-students', 'study-in-china-for-canadian-students',
+    'study-in-china-for-australian-students', 'study-in-china-for-european-students', 'study-in-china-for-gulf-students',
+]);
