@@ -13,8 +13,14 @@ declare global {
   }
 }
 
+/** Phones and small tablets (below Tailwind's md breakpoint): the chat button covers page content there, so it is not loaded. */
+function isMobileView(): boolean {
+  return typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(max-width: 767px)").matches
+}
+
 export function loadTawk(): void {
   if (typeof document === "undefined") return
+  if (isMobileView()) return
   if (document.querySelector(`script[src="${TAWK_SRC}"]`)) return // already loaded
 
   window.Tawk_API = window.Tawk_API ?? {}
