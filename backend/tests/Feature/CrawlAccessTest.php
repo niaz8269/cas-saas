@@ -87,3 +87,11 @@ it('links XJMU and Xinjiang Medical University to xjmu.online, whole words only'
         ->and($html)->toContain('>Xinjiang Medical University</a>')
         ->and($html)->toContain('XJMUX code');
 });
+
+it('links plain mentions of csca.cn to the official site but not inside an e-mail address', function () {
+    $html = BrandLinks::apply('<p>Register on csca.cn today. Write to support@csca.cn if stuck.</p>');
+
+    expect(substr_count($html, 'href="https://csca.cn"'))->toBe(1)
+        ->and($html)->toContain('>csca.cn</a>')
+        ->and($html)->toContain('support@csca.cn');
+});
