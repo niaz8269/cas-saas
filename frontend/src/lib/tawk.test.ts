@@ -14,6 +14,15 @@ it("adds the Tawk.to script once, however many times it is asked", () => {
   expect(window.Tawk_API).toBeDefined()
 })
 
+it("does not add the chat on a phone-sized screen", () => {
+  const original = window.matchMedia
+  window.matchMedia = ((q: string) => ({ matches: true, media: q })) as unknown as typeof window.matchMedia
+  loadTawk()
+  window.matchMedia = original
+
+  expect(document.querySelectorAll(`script[src="${SRC}"]`)).toHaveLength(0)
+})
+
 describe("loadTawkWhenIdle", () => {
   const count = () => document.querySelectorAll(`script[src="${SRC}"]`).length
 
