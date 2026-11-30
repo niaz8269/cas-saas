@@ -365,6 +365,8 @@ class PublicCatalogController extends Controller
                 'duration' => $q->orderByRaw('duration_months is null, duration_months'),
                 default => $q,
             }, fn ($q) => $q
+                // Names containing the whole search phrase come before names that only contain its words.
+                ->when(count($terms) === 1 && trim((string) $terms[0]) !== '', fn ($p) => $p->orderByRaw('(name like ?) desc', ['%'.trim((string) $terms[0]).'%']))
                 ->orderByRaw("case level when 'bachelor' then 1 when 'master' then 2 when 'phd' then 3 when 'non_degree' then 4 else 5 end")
                 ->orderByRaw('tuition_fee is null, tuition_fee'))
             ->orderBy('name')
