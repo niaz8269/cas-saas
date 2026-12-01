@@ -356,7 +356,26 @@ class SeoPageBuilder
             .'<li>'.$this->link('/site/cities', 'Study in China by city').'</li>'
             .'</ul>'
             .'<h2>Ministry of Education–approved MBBS universities</h2>'
-            .$this->ul($featured->map(fn ($u) => $this->link('/site/universities/'.$u->slug, $u->name))->all());
+            .$this->ul($featured->map(fn ($u) => $this->link('/site/universities/'.$u->slug, $u->name))->all())
+            .'<h2>How CAS helps you study in China</h2>'
+            .'<p>CAS is an authorized agency. We check your documents against each university\'s current rules, apply for you, help with the X1 student visa and meet you on arrival. The study plan is free: tell us your goal and budget and an advisor sends a shortlist of universities, programs and scholarships that fit your grades.</p>'
+            .'<h2>Study in China from your country</h2>'
+            .$this->ul([
+                $this->link('/site/study-in-china-for-us-students', 'Study in China for US students'),
+                $this->link('/site/study-in-china-for-uk-students', 'Study in China for UK students'),
+                $this->link('/site/study-in-china-for-canadian-students', 'Study in China for Canadian students'),
+                $this->link('/site/study-in-china-for-australian-students', 'Study in China for Australian students'),
+                $this->link('/site/study-in-china-for-european-students', 'Study in China for European students'),
+                $this->link('/site/study-in-china-for-gulf-students', 'Study in China for students from the Gulf'),
+            ])
+            .'<h2>Popular guides</h2>'
+            .$this->ul([
+                $this->link('/site/news/csca-exam-china-entrance-test-international-students', 'CSCA exam: the China entrance test for international students'),
+                $this->link('/site/news/china-x1-student-visa-guide', 'China student visa (X1) guide'),
+                $this->link('/site/news/csc-scholarship-guide-how-to-apply', 'CSC scholarship: how to apply'),
+                $this->link('/site/news/china-university-application-deadlines-2027-intakes', 'Application deadlines for the 2027 intakes'),
+            ])
+            .'<p>'.$this->link('/site/study-plan', 'Get a free study plan').' · '.$this->link('/site/contact', 'Talk to a counselor').'</p>';
     }
 
     private function universitiesBody(): string

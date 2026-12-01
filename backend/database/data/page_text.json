@@ -304,5 +304,54 @@
         "MBBS in China"
       ]
     ]
+  },
+  "site/study-plan": {
+    "h1": "Get a free study plan for China",
+    "intro": "Tell us your goal and budget and a CAS advisor sends a personalised shortlist of universities, programs and scholarships that fit your grades. There is no charge for the plan and no obligation to apply through CAS.",
+    "sections": [
+      {
+        "h": "What you get",
+        "ul": [
+          "A shortlist of Chinese universities and programs that match your level, subject, language and budget.",
+          "The tuition, accommodation and application windows for each one, taken from the university's own notices.",
+          "The scholarships you may qualify for and the documents each one asks for.",
+          "A clear order of steps: documents, application, admission notice, visa and arrival."
+        ]
+      },
+      {
+        "h": "What we ask you for",
+        "p": [
+          "Your nationality, the level you want to study (bachelor, master, PhD, medicine or Chinese language), your subject, your latest grades and a rough yearly budget. An advisor reads your answers and replies by email or WhatsApp, usually within one working day."
+        ]
+      },
+      {
+        "h": "What happens next",
+        "p": [
+          "If the plan suits you, CAS can apply to the universities for you, prepare your documents, help with the X1 visa and meet you on arrival. If you prefer to apply on your own, keep the plan: it lists exactly where to apply and what to send."
+        ]
+      }
+    ],
+    "links": [
+      [
+        "/site/universities",
+        "Universities"
+      ],
+      [
+        "/site/programs",
+        "Programs"
+      ],
+      [
+        "/site/scholarships",
+        "Scholarships"
+      ],
+      [
+        "/site/faq",
+        "FAQ"
+      ],
+      [
+        "/site/contact",
+        "Contact CAS"
+      ]
+    ]
   }
 }
