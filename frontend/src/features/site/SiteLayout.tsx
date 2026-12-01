@@ -12,6 +12,7 @@ import { getSitePosts } from "@/features/site/api"
 import ScrollToTop from "@/features/site/ScrollToTop"
 import { WeChatGlyph, WhatsAppGlyph } from "@/features/site/brandIcons"
 import { lazyOptional } from "@/lib/lazy"
+import { loadGoogleTag } from "@/lib/googleTag"
 import { loadTawkWhenIdle } from "@/lib/tawk"
 import SiteMegaMenu from "@/features/site/SiteMegaMenu"
 import { langDef } from "@/i18n/languages"
@@ -256,6 +257,9 @@ export default function SiteLayout() {
 
   // Live chat (Tawk.to) on the public website only, loaded once after first paint.
   useEffect(() => loadTawkWhenIdle(), [])
+
+  // Google tag (analytics) on the public website only.
+  useEffect(() => loadGoogleTag(), [])
 
   // Header is transparent over the home hero and turns solid once scrolled
   // (or on any non-home page). The logo stays the real colour mark throughout.
