@@ -411,9 +411,15 @@ class SeoPageBuilder
 
         return '<h1>CSC Scholarship: the Chinese Government Scholarship</h1>'
             .'<p>The Chinese Government Scholarship (CSC) funds international students at Chinese universities. Awards are applied for online through the CSC Study in China system, usually through the Chinese embassy in your country or through a host university, and the opening date and deadline depend on the route.</p>'
+            .'<h2>Two ways to apply</h2>'
+            .'<p>Type A (bilateral program): you apply through your own government or the Chinese embassy in your country. Type B (university program): you apply directly to a participating Chinese university, which nominates candidates.</p>'
+            .'<h2>What a CSC award can cover</h2>'
+            .'<p>A full award can cover tuition, accommodation or an accommodation allowance, medical insurance and a monthly living allowance. Coverage and amounts differ by award and level and are set in each year\'s notice, so read the current notice before you count on a figure.</p>'
+            .'<h2>Who can apply</h2>'
+            .'<p>You must hold a non-Chinese passport and meet the health, age and study-level rules in the notice. Age limits differ by level, many programs set a minimum grade, and a language certificate is needed for English-taught courses.</p>'
             .'<h2>China-wide scholarships</h2>'
             .$this->ul($gov->map(fn ($s) => e($s->name).($s->coverage ? ': '.e($s->coverage) : ''))->all())
-            .'<p>'.$this->link('/site/scholarships', 'All scholarships').' · '.$this->link('/site/programs', 'Find CSC-listed programs').'</p>';
+            .'<p>'.$this->link('/site/study-in-china-scholarships', 'Step-by-step scholarship guide').' · '.$this->link('/site/scholarships', 'All scholarships').' · '.$this->link('/site/programs', 'Find CSC-listed programs').'</p>';
     }
 
     private function scholarshipsBody(): string
