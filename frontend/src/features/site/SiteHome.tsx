@@ -56,6 +56,9 @@ function HeroLogo({ emblem, name }: { emblem?: string | null; name: string }) {
 const money = (t: TFunction, v: string | number | null | undefined, c?: string | null) =>
   v == null ? t("home.money.onRequest") : t("home.money.perYear", { amount: Number(v).toLocaleString(), currency: c ?? "CNY" })
 
+/** The university whose open program is pinned as the first highlighted card on the home page. */
+const PINNED_OPEN_UNIVERSITY = "shenyang-city-college"
+
 export default function SiteHome() {
   const { t, i18n } = useTranslation()
   useSeo({
@@ -96,8 +99,16 @@ export default function SiteHome() {
   // Three open-window English-taught programs from three different universities; the set changes every calendar week.
   const openPrograms = programs.data?.data ?? []
   const weekNumber = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 1).getTime()) / (7 * 86_400_000))
-  const spotlight: typeof openPrograms = []
-  for (let i = 0; i < openPrograms.length && spotlight.length < 3; i++) {
+  // A pinned university's open program is always the first card; it leaves by itself when its application window closes.
+  const pinned = useQuery({
+    queryKey: ["site-programs", "home-pinned", PINNED_OPEN_UNIVERSITY],
+    queryFn: () => getSitePrograms({ openIntake: true, language: "English", universitySlug: PINNED_OPEN_UNIVERSITY }),
+    retry: false,
+  })
+  const pinnedProgram = pinned.data?.data?.[0]
+  const spotlight: typeof openPrograms = pinnedProgram && openPrograms.length > 0 ? [pinnedProgram] : []
+  // Wait for the pinned card, so the cards do not change after loading.
+  for (let i = 0; !pinned.isPending && i < openPrograms.length && spotlight.length < 3; i++) {
     const candidate = openPrograms[(weekNumber * 3 + i) % openPrograms.length]
     if (!spotlight.some((x) => x.university?.slug === candidate.university?.slug)) spotlight.push(candidate)
   }
@@ -263,6 +274,8 @@ export default function SiteHome() {
             const detail = spotlightUniversities[i]?.data?.data
             const openWindow = detail?.intakes.find((x) => x.status !== "closed" && (!x.application_deadline || new Date(x.application_deadline).getTime() >= today))
             const cover = program.university?.cover_url ?? detail?.cover_url
+            // A partial scholarship at this university is the headline of its card.
+            const partial = detail?.scholarships?.find((x) => /partial/i.test(`${x.type ?? ""} ${x.name}`))
 
             return (
               <article key={program.id} className="group flex flex-col overflow-hidden rounded-sm border bg-card shadow-sm transition-shadow hover:shadow-md">
@@ -274,6 +287,12 @@ export default function SiteHome() {
                     <div><p className="text-xs text-muted-foreground">{t("home.weekly.level")}</p><p className="font-semibold capitalize">{program.level.replace("_", "-")}</p></div>
                     <div><p className="text-xs text-muted-foreground">{t("home.weekly.tuition")}</p><p className="font-semibold">{money(t, program.tuition_fee, program.currency)}</p></div>
                   </div>
+                  {partial && (
+                    <p className="mt-4 rounded-sm border border-cas-red/30 bg-cas-red-50 px-3 py-2 text-sm font-semibold text-cas-navy">
+                      {t("home.weekly.partialScholarship")}
+                      {partial.amount != null && <span className="block font-normal text-muted-foreground">{t("home.weekly.scholarshipOff", { amount: Number(partial.amount).toLocaleString(), currency: partial.currency ?? "CNY" })}</span>}
+                    </p>
+                  )}
                   {openWindow ? (
                     <div className="mt-4 rounded-sm bg-subtle px-3 py-2">
                       <p className="mb-1 text-sm font-medium">{openWindow.name}</p>

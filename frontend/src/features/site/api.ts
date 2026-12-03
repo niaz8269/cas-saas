@@ -278,8 +278,9 @@ export function getSiteUniversities(params: { q?: string; moe?: boolean; city?: 
 export const getSiteUniversity = (slug: string) =>
   siteApi<{ data: SiteUniversityDetail; faqs?: SiteFaq[] }>(`/public/universities/${slug}`)
 
-export function getSitePrograms(params: { q?: string; level?: string; language?: string; maxFee?: string; openIntake?: boolean; csc?: boolean; city?: string; province?: string; sort?: string; ids?: number[]; page?: number } = {}) {
+export function getSitePrograms(params: { q?: string; level?: string; language?: string; maxFee?: string; openIntake?: boolean; csc?: boolean; city?: string; province?: string; sort?: string; ids?: number[]; page?: number; universitySlug?: string } = {}) {
   const search = new URLSearchParams()
+  if (params.universitySlug) search.set("filter[university_slug]", params.universitySlug)
   if (params.csc) search.set("filter[csc]", "1")
   if (params.city) search.set("filter[city]", params.city)
   if (params.province) search.set("filter[province]", params.province)

@@ -1209,6 +1209,8 @@
       "englishDefault": "English",
       "level": "Level",
       "tuition": "Tuition",
+      "partialScholarship": "Partial scholarship available",
+      "scholarshipOff": "{{amount}} {{currency}} off the tuition each year",
       "moeListed": "Ministry of Education–listed university",
       "fullSupport": "Full application and visa support from CAS",
       "applicationsCloseIn": "Applications close in",
