@@ -32,6 +32,11 @@ it('moves old-site addresses to their new page, keeping a university by name', f
     $this->get('/some-old-college.html')->assertStatus(301)->assertRedirect('/site/mbbs-in-china');
     $this->get('/about')->assertStatus(301)->assertRedirect('/site/about');
     $this->get('/contact')->assertStatus(301)->assertRedirect('/site/contact');
+    $this->get('/about/gallery')->assertStatus(301)->assertRedirect('/site/about');
+    $this->get('/contact/free-consultation')->assertStatus(301)->assertRedirect('/site/contact');
+    $this->get('/auth/login')->assertStatus(301)->assertRedirect('/portal/login');
+    $this->get('/auth/forgot-password')->assertStatus(301)->assertRedirect('/portal/login');
+    $this->get('/auth/register')->assertStatus(301)->assertRedirect('/portal/register');
     $this->get('/refund-policy')->assertStatus(301)->assertRedirect('/site/terms');
     $this->get('/scholarships/jlmu-merit-scholarship')->assertStatus(301)->assertRedirect('/site/scholarships');
     $this->get('/services/chinese-language-foundation')->assertStatus(301)->assertRedirect('/site/services');
