@@ -46,6 +46,20 @@ class LegacyRedirects
         if ($path === '/auth/register.php') {
             return '/portal/register';
         }
+        // The old sign-in pages without the .php ending.
+        if ($path === '/auth/register') {
+            return '/portal/register';
+        }
+        if (preg_match('#^/auth/(login|forgot-password)$#', $path)) {
+            return '/portal/login';
+        }
+        // Old sub-pages of About (gallery, offices, activities...) and Contact (consultation...): the page they belonged to.
+        if (preg_match('#^/about/.+$#', $path)) {
+            return '/site/about';
+        }
+        if (preg_match('#^/contact/.+$#', $path)) {
+            return '/site/contact';
+        }
         // Old program and study pages have no one-to-one page now: the program finder is the nearest match.
         if (preg_match('#^/(programs|study)(/.*)?$#', $path)) {
             return '/site/programs';
