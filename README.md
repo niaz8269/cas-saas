@@ -1,4 +1,4 @@
-# CAS SAAS — CAS Education ERP & CRM Platform
+# CAS SAAS — CAS ERP & CRM Platform
 
 [![CI](https://github.com/niaz8269/cas-saas/actions/workflows/ci.yml/badge.svg)](https://github.com/niaz8269/cas-saas/actions/workflows/ci.yml)
 

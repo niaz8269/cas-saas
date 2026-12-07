@@ -1,4 +1,4 @@
-# CLAUDE.md — CAS Education ERP & CRM Platform
+# CLAUDE.md — CAS ERP & CRM Platform
 
 > This file is the standing context for the project. Claude Code loads it automatically. Follow it in every session. When something here conflicts with a one-off request, ask before deviating.
 
