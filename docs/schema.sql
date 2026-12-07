@@ -1,5 +1,5 @@
 -- =====================================================================
--- CAS Education ERP & CRM Platform  |  MySQL 8 Schema (schema.sql)
+-- CAS ERP & CRM Platform  |  MySQL 8 Schema (schema.sql)
 -- Engine: InnoDB  |  Charset: utf8mb4  |  Companion to Technical Report
 -- Conventions: BIGINT UNSIGNED PKs; soft delete (deleted_at);
 --   audit columns created_by/updated_by; money DECIMAL(15,2)+currency.
