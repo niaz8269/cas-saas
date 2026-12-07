@@ -65,7 +65,7 @@ it('builds a city page from its profile: summary, history and places, plus City 
     expect($html)->toContain('<h2>History</h2>')->toContain('West Lake is a World Heritage Site.')->toContain('Source: Wikipedia')
         ->and($city['name'])->toBe('Hangzhou')
         ->and($city['containedInPlace']['name'])->toBe('Zhejiang')
-        ->and($html)->toContain('content="Hangzhou is the capital of Zhejiang."');
+        ->and($html)->toContain('content="Study in Hangzhou: 1 university for international students')->toContain('Hangzhou is the capital of Zhejiang.');
 });
 
 it('tells social networks the size and meaning of the default share image', function () {

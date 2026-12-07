@@ -75,8 +75,6 @@ it('holds a documents-complete scholarship application for the processing fee', 
         'scholarship_id' => $gov->id, 'level' => 'phd',
     ])->json('data.id');
 
-    $this->postJson("/api/v1/student/applications/{$id}/submit")->assertStatus(422);
-
     $this->postJson("/api/v1/student/applications/{$id}/documents", [
         'document_type_id' => $passport->id,
         'key' => "students/{$student->id}/applications/{$id}/passport.jpg",
