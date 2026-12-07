@@ -155,19 +155,23 @@ class SeoPageBuilder
 
         $canonical = '/site/universities/'.$u->slug;
         $place = collect([$u->city, $u->province])->filter()->unique()->implode(', ');
-        $description = $this->clip(trim($u->about ?: ($u->name.' in '.$place.', China: programs, tuition, application windows and scholarships for international students.')), 155);
-        // Universities approved for English-taught MBBS lead with the search phrase people use: "MBBS in China".
-        $title = $u->moe_listed
-            ? $this->fit(['MBBS in China - '.$u->name.': Fees & Admission', 'MBBS in China - '.$u->name], clip: false)
-            : $this->fit([$u->name.': Programs, Fees & Application Dates', $u->name.': Programs & Dates', $u->name]);
-        if ($u->moe_listed && ! $u->about) {
-            $description = $this->clip('MBBS in China at '.$u->name.($place ? ', '.$place : '').': approved by the Ministry of Education for English-taught MBBS. Tuition, application dates and how to apply.', 155);
-        }
         $image = $this->absolute($this->images->url($u->cover_path));
 
         $programs = Program::where('university_id', $u->id)->where('status', 'active')->get(['name', 'level', 'teaching_language', 'tuition_fee', 'registry_only']);
         $english = $programs->where('teaching_language', 'English')->whereIn('level', ['bachelor', 'master', 'phd'])->pluck('name')->unique()->sort()->values();
         $intakes = Intake::where('university_id', $u->id)->where(fn ($q) => $q->whereNotNull('application_deadline')->orWhereNotNull('application_open_date'))->orderBy('application_deadline')->get();
+        $confirmed = $programs->where('registry_only', false)->count();
+
+        // The line under the title in search results says what this page holds (how many programs or majors, the
+        // next closing date), not the first sentence of the profile, which reads like any encyclopedia entry.
+        $description = $this->universityDescription($u, $place, $confirmed, $programs->where('registry_only', true)->count(), $english->count(), $intakes);
+        // Universities approved for English-taught MBBS lead with the search phrase people use: "MBBS in China".
+        // A page without confirmed programs or dates does not promise fees or deadlines in its title.
+        $title = match (true) {
+            (bool) $u->moe_listed => $this->fit(['MBBS in China - '.$u->name.': Fees & Admission', 'MBBS in China - '.$u->name], clip: false),
+            $confirmed > 0 || $intakes->isNotEmpty() => $this->fit([$u->name.' Admission: Programs, Fees & Deadlines', $u->name.': Programs, Fees & Deadlines', $u->name.': Programs & Dates', $u->name]),
+            default => $this->fit([$u->name.': Majors, Admission & Scholarships', $u->name.': Majors & Admission', $u->name]),
+        };
         $neighbours = University::where('status', 'active')->where('city', $u->city)->where('id', '!=', $u->id)->orderBy('name')->limit(8)->get(['name', 'slug']);
 
         $body = '<h1>'.e($u->name).($u->name_zh ? ' ('.e($u->name_zh).')' : '').'</h1>';
@@ -252,7 +256,6 @@ class SeoPageBuilder
         $profile = CityProfile::query()->where('slug', $slug)->first();
         if ($profile && $profile->summary) {
             $intro = Str::before($profile->summary, "\n\n");
-            $description = $this->clip($intro, 155);
         }
 
         $body = '<h1>Study in '.e($city).'</h1><p>'.e($intro ?: $description).'</p>'.($profile ? $this->cityProfileText($profile) : $cityText);
@@ -275,6 +278,34 @@ class SeoPageBuilder
         $ld[] = $this->faqs->jsonLd($cityFaqs);
 
         return $this->page($title, $description, $canonical, image: $image, jsonLd: $ld, crumbs: [['Home', '/'], ['Cities', '/site/cities'], [$city, $canonical]], body: $body, noindex: ! SeoIndexability::cityHasSubstance($city), follow: true);
+    }
+
+    /** The search-result description of a university page, built from what the page really holds. */
+    private function universityDescription(University $u, string $place, int $confirmed, int $registered, int $english, Collection $intakes): string
+    {
+        $where = $u->name.($place ? ' in '.$place : '');
+        $next = $intakes->first(fn ($i) => $i->application_deadline && $i->application_deadline->isFuture())?->application_deadline;
+
+        $options = match (true) {
+            (bool) $u->moe_listed => ['MBBS in China at '.$u->name.($place ? ', '.$place : '').': approved by the Ministry of Education for English-taught MBBS. Tuition, application dates and how to apply.'],
+            $confirmed > 0 => array_map(fn ($facts) => $where.': '.$confirmed.' program'.($confirmed === 1 ? '' : 's').' for international students'.$facts.'. Fees, scholarships and how to apply.', [
+                ($english ? ', '.$english.' taught in English' : '').($next ? '. Applications close '.$next->format('j M Y') : ''),
+                $next ? '. Applications close '.$next->format('j M Y') : '',
+                '',
+            ]),
+            $registered > 0 => [
+                $where.': '.$registered.' major'.($registered === 1 ? '' : 's').' registered with China\'s Ministry of Education. Admission, tuition and scholarships for international students.',
+                $u->name.': '.$registered.' major'.($registered === 1 ? '' : 's').' registered with China\'s Ministry of Education. Admission and scholarships for international students.',
+            ],
+            default => [$where.', China: programs, tuition, application windows and scholarships for international students.'],
+        };
+        foreach ($options as $o) {
+            if (mb_strlen($o) <= 155) {
+                return $o;
+            }
+        }
+
+        return $this->clip(end($options), 155);
     }
 
     /**

@@ -79,7 +79,9 @@ export default function SiteUniversity() {
         })
       : t("university.seoDescriptionFallback"),
     canonicalPath: `/site/universities/${slug}`,
-    keepServerHead: !uni,
+    // The server writes this page's title and description from the catalog (program and major counts, next
+    // deadline); a visitor or crawler arriving here keeps them. The texts above serve moves inside the site.
+    keepServerHead: true,
   })
 
   if (isPending) return <Skeleton className="h-96 w-full rounded-sm" />

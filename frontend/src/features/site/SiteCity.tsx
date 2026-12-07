@@ -96,7 +96,9 @@ export default function SiteCity() {
     title: data ? [t("city.seoTitle", { city: data.city }), t("city.seoTitleShort", { city: data.city, defaultValue: "Study in {{city}}: Universities & Programs" })].find((o) => o.length <= 54) ?? t("city.seoTitle", { city: data.city }) : t("city.seoTitleFallback"),
     description: data ? t("city.seoDescription", { city: data.city, count: data.universities.length }) : undefined,
     canonicalPath: `/site/cities/${slug}`,
-    keepServerHead: !data,
+    // The server writes this page's title and description from the catalog (program and major counts, next
+    // deadline); a visitor or crawler arriving here keeps them. The texts above serve moves inside the site.
+    keepServerHead: true,
   })
 
   const filtered = useMemo(() => {
