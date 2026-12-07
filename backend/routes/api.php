@@ -106,6 +106,7 @@ Route::prefix('v1')->group(function () {
         // Landing pages for the main searches (BDS in China, MBBS for Pakistani students, Chinese language, ...)
         Route::get('topics', [PublicTopicController::class, 'index']);
         Route::get('topics/{slug}', [PublicTopicController::class, 'show']);
+        Route::get('mbbs-guide', [PublicTopicController::class, 'mbbsGuide']);
         // The home page layout and any text/image changes made in the admin panel
         Route::get('home', [HomeSectionController::class, 'publicIndex']);
         Route::get('home-spotlight', [HomeSpotlightController::class, 'publicShow']);

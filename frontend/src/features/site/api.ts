@@ -436,3 +436,17 @@ export interface SiteTopic {
 
 export const getSiteTopics = () => siteApi<{ data: { slug: string; title: string; eyebrow: string }[] }>("/public/topics")
 export const getSiteTopic = (slug: string) => siteApi<{ data: SiteTopic }>(`/public/topics/${slug}`)
+
+export interface MbbsGuideSection { h: string; p?: string[]; ul?: string[] }
+export interface MbbsGuide {
+  updated: string | null
+  intro: string
+  before: MbbsGuideSection[]
+  fees: { h: string; p: string[]; unpriced: string | null }
+  universities: { name: string; slug: string; city: string | null; province: string | null; tuition: number | null }[]
+  after: MbbsGuideSection[]
+  links: { path: string; title: string }[]
+}
+
+/** The MBBS in China guide: written sections plus the approved universities and their tuition from the catalog. */
+export const getMbbsGuide = () => siteApi<{ data: MbbsGuide }>("/public/mbbs-guide")
