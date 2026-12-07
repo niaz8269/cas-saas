@@ -443,8 +443,11 @@ export interface MbbsGuide {
   intro: string
   before: MbbsGuideSection[]
   fees: { h: string; p: string[]; unpriced: string | null }
-  universities: { name: string; slug: string; city: string | null; province: string | null; tuition: number | null }[]
+  universities: { name: string; slug: string; city: string | null; province: string | null; tuition: number | null; profile: string }[]
+  deadlines: { h: string; p: string[]; items: { name: string; slug: string; intake: string; date: string }[] }
   after: MbbsGuideSection[]
+  profiles: { h: string; p: string[] }
+  faq: { q: string; a: string }[]
   links: { path: string; title: string }[]
 }
 

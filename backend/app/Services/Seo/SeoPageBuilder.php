@@ -471,7 +471,29 @@ class SeoPageBuilder
             $html .= '<h2>'.($priced ? 'Other approved universities' : 'Approved universities').'</h2>'
                 .$this->ul(array_map(fn ($u) => $this->link('/site/universities/'.$u['slug'], $u['name']).', '.$place($u), $unpriced));
         }
+        if ($g['deadlines']['items']) {
+            $html .= '<h2>'.e($g['deadlines']['h']).'</h2>';
+            foreach ($g['deadlines']['p'] as $p) {
+                $html .= '<p>'.e($p).'</p>';
+            }
+            $html .= $this->ul(array_map(fn ($d) => $this->link('/site/universities/'.$d['slug'], $d['name']).': '.e($d['intake']).', closes '.e($d['date']), $g['deadlines']['items']));
+        }
         $html .= $sections($g['after']);
+        if ($g['universities']) {
+            $html .= '<h2>'.e($g['profiles']['h']).'</h2>';
+            foreach ($g['profiles']['p'] as $p) {
+                $html .= '<p>'.e($p).'</p>';
+            }
+            foreach (collect($g['universities'])->sortBy('name') as $u) {
+                $html .= '<h3>'.$this->link('/site/universities/'.$u['slug'], $u['name'].' MBBS').'</h3><p>'.e($u['profile']).'</p>';
+            }
+        }
+        if ($g['faq']) {
+            $html .= '<h2>More questions about MBBS in China</h2>';
+            foreach ($g['faq'] as $f) {
+                $html .= '<h3>'.e($f['q']).'</h3><p>'.e($f['a']).'</p>';
+            }
+        }
         if ($g['links']) {
             $html .= '<h2>More MBBS in China guides</h2>'.$this->ul(array_map(fn ($l) => $this->link($l['path'], $l['title']), $g['links']));
         }

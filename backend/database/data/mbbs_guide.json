@@ -79,6 +79,37 @@
       ]
     },
     {
+      "h": "What you study, year by year",
+      "p": [
+        "Universities arrange the six years in their own way, and each one publishes its own curriculum. The outline below is the usual shape, so use it to understand the course and ask the university for its exact teaching plan."
+      ],
+      "ul": [
+        "Years 1 and 2: basic medical sciences such as anatomy, histology, physiology and biochemistry, with Chinese language and an introduction to China.",
+        "Years 3 and 4: pathology, pharmacology, microbiology and the start of clinical subjects such as diagnostics, internal medicine and surgery.",
+        "Year 5: clinical subjects and hospital teaching, including paediatrics, obstetrics and gynaecology and the smaller specialities.",
+        "Year 6: the internship, with rotations through the main hospital departments. Ask where it takes place and whether your medical council accepts an internship done in China."
+      ]
+    },
+    {
+      "h": "Accommodation and daily life",
+      "p": [
+        "Most universities house international students in dormitories on or near the campus, in shared or single rooms at different yearly prices. Ask what the room includes, whether you may cook, and whether you can stay over the winter and summer breaks.",
+        "Daily costs depend on the city more than on the university. Food, transport and rent cost more in Beijing, Shanghai, Guangzhou and other large coastal cities than in smaller inland ones, so compare the city as well as the tuition.",
+        "Many universities that enrol students from Muslim countries have a halal canteen or halal restaurants nearby, but this differs by university, so ask current students. Winters in the north-east are long and very cold, and the south is hot and humid, which matters over six years."
+      ]
+    },
+    {
+      "h": "How to choose between approved universities",
+      "ul": [
+        "Check that the university is on the current Ministry of Education list and that your medical council accepts it.",
+        "Compare the total yearly cost in writing, not the tuition alone.",
+        "Ask which hospital the clinical years and the internship take place in, and how many international students are in each class.",
+        "Look at the city: climate, cost of living, direct flights home and the size of the community from your country.",
+        "Ask the university for its own figures on graduates who passed the licensing exam in your country, and treat any figure without a source with care.",
+        "Read the application deadline first. A good choice you cannot apply to in time is not a choice."
+      ]
+    },
+    {
       "h": "Recognition and practising at home",
       "p": [
         "A place on the Ministry of Education's list is China's own approval. Whether you can practise at home is decided by your country's medical council, and those rules change, so read the current regulation yourself before you pay any fee.",
@@ -151,6 +182,68 @@
       "p": [
         "CAS is an authorized agency that has placed international students at Chinese universities since 2012. We check your documents against the university's current rules, apply for you, help with the visa, and meet you on arrival. The free study plan tells you which universities fit your grades and budget before you commit to anything."
       ]
+    }
+  ],
+  "deadlines": {
+    "h": "MBBS in China application deadlines",
+    "p": [
+      "The main intake for English-taught MBBS is autumn, and some universities also open a spring call. Deadlines differ by university, and many close months before the course starts, so start early. The dates below are the deadlines still ahead in the CAS catalog for the approved universities. Some calls cover all undergraduate programs and not MBBS alone, as their names say. Confirm each date with the university or CAS before you rely on it."
+    ]
+  },
+  "profiles": {
+    "h": "The {count} approved universities, one by one",
+    "p": [
+      "Each entry below uses the CAS catalog: the location, the founding year, the student numbers where they are published, the nearest airport, the course length, the published English-taught tuition and the application deadline. Where a figure is missing, the entry says so instead of guessing."
+    ]
+  },
+  "faq": [
+    {
+      "q": "Which approved university has the lowest published MBBS tuition?",
+      "a": "In the CAS catalog the lowest published English-taught tuition is {min} CNY a year at {lowest}, and the highest is {max} CNY at {highest}. {unpriced} approved universities have no published figure yet, so compare written quotes."
+    },
+    {
+      "q": "Can I pay MBBS fees in China per semester?",
+      "a": "This is decided by each university. Ask for the payment schedule in writing before you accept the offer."
+    },
+    {
+      "q": "Is the MBBS fee in China the same every year?",
+      "a": "Not always. Universities revise tuition and accommodation, so ask for the figure for each year of the course."
+    },
+    {
+      "q": "Are the approved universities government universities?",
+      "a": "Most are public universities, run by the national, provincial or city government. The entry for each university says what the catalog records."
+    },
+    {
+      "q": "Which approved universities are in big cities?",
+      "a": "The list includes universities in Beijing, Shanghai, Guangzhou, Tianjin, Chongqing, Wuhan and other large cities, as well as smaller cities. Big cities usually cost more to live in."
+    },
+    {
+      "q": "Are MBBS lectures in China really in English?",
+      "a": "Yes for the English-taught MBBS at the approved universities. Hospital work is easier with some Chinese, so universities add Chinese lessons."
+    },
+    {
+      "q": "Do I need an apostille for my documents?",
+      "a": "China joined the Apostille Convention on 7 November 2023. Ask the university whether it wants an apostille or consular legalisation."
+    },
+    {
+      "q": "How early should I apply for MBBS in China?",
+      "a": "Several months before the deadline. The admission notice, the JW form and the X1 visa each take time, and many deadlines close months before the course starts."
+    },
+    {
+      "q": "Can I change universities after I am admitted?",
+      "a": "Rules differ by university, and transfers are not guaranteed. Choose carefully before you pay, and ask the university about transfers in writing."
+    },
+    {
+      "q": "What does an itemised fee sheet look like?",
+      "a": "A list of tuition, accommodation, insurance, residence permit, visa, application fee and the agent's fee, each with an amount and the year it applies to."
+    },
+    {
+      "q": "How do I avoid a fake agent?",
+      "a": "Ask for the university's written authorisation and an itemised fee sheet, and pay the university directly. Do not accept guaranteed scholarship or visa promises."
+    },
+    {
+      "q": "What should I do before paying any fee?",
+      "a": "Confirm the university's written offer, the exact fee and the payment account, read your medical council's current notices yourself, and keep every receipt."
     }
   ],
   "links": [

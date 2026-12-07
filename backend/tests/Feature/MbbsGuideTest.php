@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Intake;
 use App\Models\Program;
 use App\Models\University;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -28,6 +29,10 @@ it('builds the MBBS in China guide from the catalog: fee table, ranges and writt
     Program::factory()->create(['teaching_language' => 'Chinese', 'tuition_fee' => 9000, 'visibility' => $public] + $mbbs + ['university_id' => $dear->id]);
     Program::factory()->create($mbbs + ['university_id' => $hidden->id, 'tuition_fee' => 12000, 'visibility' => ['tuition_fee' => ['agent']]]);
 
+    Intake::create(['university_id' => $cheap->id, 'name' => 'Autumn intake', 'application_deadline' => now()->addMonths(3)->toDateString(), 'status' => 'open']);
+    Intake::create(['university_id' => $dear->id, 'name' => 'Old intake (closed)', 'application_deadline' => '2026-03-01', 'status' => 'closed']);
+    $cheap->update(['institution_type' => 'Public', 'founded_year' => 1912, 'student_count' => 18740, 'nearest_airport' => 'Nantong Xingdong (NTG)']);
+
     $data = getJson('/api/v1/public/mbbs-guide')->assertOk()->json('data');
     expect(array_column($data['universities'], 'slug'))->toBe(['cheap-med', 'dear-med', 'hidden-med'])
         ->and(array_column($data['universities'], 'tuition'))->toBe([26000, 75000, null])
@@ -43,6 +48,15 @@ it('builds the MBBS in China guide from the catalog: fee table, ranges and writt
         ->toContain('Hidden Fee University')
         ->toContain('<h2>Drawbacks to weigh before you decide</h2>')
         ->toContain('/site/mbbs-in-china-for-pakistani-students')
+        ->toContain('<h2>MBBS in China application deadlines</h2>')
+        ->toContain('Autumn intake, closes '.now()->addMonths(3)->format('j F Y'))
+        ->toContain('<h2>The 3 approved universities, one by one</h2>')
+        ->toContain('Cheap Medical University is a public university in Nantong, Jiangsu, founded in 1912. It has about 18,700 students. The nearest airport is Nantong Xingdong (NTG).')
+        ->toContain('catalog is 26,000 CNY a year, before accommodation')
+        ->toContain('The next application deadline in the catalog is '.now()->addMonths(3)->format('j F Y'))
+        ->toContain('The latest intake in the catalog closed on 1 March 2026')
+        ->toContain('No intake is listed in the catalog yet')
+        ->toContain('at Cheap Medical University, and the highest is 75,000 CNY at Dear Medical University')
         ->not->toContain('12,000')
         ->not->toContain('Not Approved University');
 });
