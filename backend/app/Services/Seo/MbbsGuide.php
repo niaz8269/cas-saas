@@ -95,7 +95,7 @@ class MbbsGuide
     }
 
     /** One paragraph on a university, from what the catalog records; a missing figure is said to be missing. */
-    private function profile(University $u, ?int $tuition, ?Intake $next, ?Intake $last): string
+    private function profile(University $u, ?int $tuition, ?Intake $next, ?Intake $last, ?string $undated = null): string
     {
         $place = implode(', ', array_unique(array_filter([$u->city, $u->province])));
         $text = $u->name.' is a '.($u->institution_type ? strtolower($u->institution_type).' ' : '').'university'.($place ? ' in '.$place : '')
@@ -115,6 +115,7 @@ class MbbsGuide
 
         return $text.match (true) {
             $next !== null => ' The next application deadline in the catalog is '.$next->application_deadline->format('j F Y').'.',
+            filled($undated) => ' The catalog lists the intake "'.$undated.'" without a closing date, so ask CAS for the deadline.',
             $last !== null => ' The latest intake in the catalog closed on '.$last->application_deadline->format('j F Y').'; the next call is published when the university announces it.',
             default => ' No intake is listed in the catalog yet, so ask CAS for the next application dates.',
         };
@@ -130,7 +131,7 @@ class MbbsGuide
     {
         $unis = University::where('status', 'active')->where('moe_listed', true)->orderBy('name')
             ->get(['id', 'name', 'slug', 'city', 'province', 'institution_type', 'founded_year', 'student_count', 'nearest_airport', 'moe_mbbs_year']);
-        $intakes = Intake::whereIn('university_id', $unis->pluck('id'))->whereNotNull('application_deadline')->orderBy('application_deadline')->get()->groupBy('university_id');
+        $intakes = Intake::whereIn('university_id', $unis->pluck('id'))->orderBy('application_deadline')->get()->groupBy('university_id');
         $today = now()->startOfDay();
         $programs = Program::whereIn('university_id', $unis->pluck('id'))
             ->where('status', 'active')->where('registry_only', false)->where('level', 'bachelor')->where('teaching_language', 'English')
@@ -141,7 +142,9 @@ class MbbsGuide
 
         return $unis->map(function (University $u) use ($programs, $intakes, $today) {
             $tuition = ($fee = $programs->get($u->id)?->min(fn (Program $p) => (float) $p->tuition_fee)) ? (int) $fee : null;
-            $own = $intakes->get($u->id) ?? collect();
+            $all = $intakes->get($u->id) ?? collect();
+            $own = $all->whereNotNull('application_deadline');
+            $undated = $all->firstWhere('application_deadline', null);
 
             return [
                 'name' => $u->name,
@@ -149,7 +152,7 @@ class MbbsGuide
                 'city' => $u->city,
                 'province' => $u->province,
                 'tuition' => $tuition,
-                'profile' => $this->profile($u, $tuition, $own->first(fn (Intake $i) => $i->application_deadline >= $today), $own->last(fn (Intake $i) => $i->application_deadline < $today)),
+                'profile' => $this->profile($u, $tuition, $own->first(fn (Intake $i) => $i->application_deadline >= $today), $own->last(fn (Intake $i) => $i->application_deadline < $today), $undated?->name),
             ];
         })->sortBy(fn ($r) => [$r['tuition'] === null ? 1 : 0, $r['tuition'] ?? 0, $r['name']])->values()->all();
     }

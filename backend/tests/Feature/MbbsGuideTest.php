@@ -31,6 +31,7 @@ it('builds the MBBS in China guide from the catalog: fee table, ranges and writt
 
     Intake::create(['university_id' => $cheap->id, 'name' => 'Autumn intake', 'application_deadline' => now()->addMonths(3)->toDateString(), 'status' => 'open']);
     Intake::create(['university_id' => $dear->id, 'name' => 'Old intake (closed)', 'application_deadline' => '2026-03-01', 'status' => 'closed']);
+    Intake::create(['university_id' => $hidden->id, 'name' => 'Spring call', 'status' => 'open']);
     $cheap->update(['institution_type' => 'Public', 'founded_year' => 1912, 'student_count' => '18,740', 'nearest_airport' => 'Nantong Xingdong (NTG)']);
 
     $data = getJson('/api/v1/public/mbbs-guide')->assertOk()->json('data');
@@ -55,7 +56,7 @@ it('builds the MBBS in China guide from the catalog: fee table, ranges and writt
         ->toContain('catalog is 26,000 CNY a year, before accommodation')
         ->toContain('The next application deadline in the catalog is '.now()->addMonths(3)->format('j F Y'))
         ->toContain('The latest intake in the catalog closed on 1 March 2026')
-        ->toContain('No intake is listed in the catalog yet')
+        ->toContain('The catalog lists the intake "Spring call" without a closing date')
         ->toContain('at Cheap Medical University, and the highest is 75,000 CNY at Dear Medical University')
         ->not->toContain('12,000')
         ->not->toContain('Not Approved University');
