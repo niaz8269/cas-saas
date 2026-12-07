@@ -58,6 +58,8 @@ const money = (t: TFunction, v: string | number | null | undefined, c?: string |
 
 /** The university whose open program is pinned as the first highlighted card on the home page. */
 const PINNED_OPEN_UNIVERSITY = "shenyang-city-college"
+/** The pin is taken down after this day (China time), whatever the university's application windows say later. */
+const PINNED_OPEN_UNTIL = "2026-12-23T23:59:59+08:00"
 
 export default function SiteHome() {
   const { t, i18n } = useTranslation()
@@ -99,16 +101,19 @@ export default function SiteHome() {
   // Three open-window English-taught programs from three different universities; the set changes every calendar week.
   const openPrograms = programs.data?.data ?? []
   const weekNumber = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 1).getTime()) / (7 * 86_400_000))
-  // A pinned university's open program is always the first card; it leaves by itself when its application window closes.
+  // A pinned university's open program is always the first card; it leaves when its application window closes or
+  // the pin's last day has passed, whichever comes first.
+  const pinActive = Date.now() <= new Date(PINNED_OPEN_UNTIL).getTime()
   const pinned = useQuery({
     queryKey: ["site-programs", "home-pinned", PINNED_OPEN_UNIVERSITY],
     queryFn: () => getSitePrograms({ openIntake: true, language: "English", universitySlug: PINNED_OPEN_UNIVERSITY }),
     retry: false,
+    enabled: pinActive,
   })
-  const pinnedProgram = pinned.data?.data?.[0]
+  const pinnedProgram = pinActive ? pinned.data?.data?.[0] : undefined
   const spotlight: typeof openPrograms = pinnedProgram && openPrograms.length > 0 ? [pinnedProgram] : []
   // Wait for the pinned card, so the cards do not change after loading.
-  for (let i = 0; !pinned.isPending && i < openPrograms.length && spotlight.length < 3; i++) {
+  for (let i = 0; (!pinActive || !pinned.isPending) && i < openPrograms.length && spotlight.length < 3; i++) {
     const candidate = openPrograms[(weekNumber * 3 + i) % openPrograms.length]
     if (!spotlight.some((x) => x.university?.slug === candidate.university?.slug)) spotlight.push(candidate)
   }
