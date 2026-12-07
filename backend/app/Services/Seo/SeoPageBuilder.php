@@ -432,12 +432,51 @@ class SeoPageBuilder
 
     private function mbbsBody(): string
     {
-        $rows = University::where('status', 'active')->where('moe_listed', true)->orderBy('name')->get(['name', 'slug', 'city']);
+        // The full guide: written sections plus the approved universities and their tuition from the live catalog.
+        $g = app(MbbsGuide::class)->data();
+        $sections = function (array $list): string {
+            $html = '';
+            foreach ($list as $s) {
+                $html .= '<h2>'.e($s['h']).'</h2>';
+                foreach ($s['p'] ?? [] as $p) {
+                    $html .= '<p>'.e($p).'</p>';
+                }
+                if (! empty($s['ul'])) {
+                    $html .= $this->ul(array_map('e', $s['ul']));
+                }
+            }
 
-        return '<h1>MBBS in China</h1>'
-            .'<p>China\'s Ministry of Education publishes an annual list of universities approved to enrol international students in English-taught MBBS (Clinical Medicine). The 2027 list (academic year 2026–27) has '.$rows->count().' universities. Universities that are not on the list may not recruit English-taught MBBS students, so check the list before you apply.</p>'
-            .'<h2>Approved universities</h2>'
-            .$this->ul($rows->map(fn ($u) => $this->link('/site/universities/'.$u->slug, $u->name).', '.e($u->city))->all())
+            return $html;
+        };
+        $priced = array_filter($g['universities'], fn ($u) => $u['tuition'] !== null);
+        $unpriced = array_filter($g['universities'], fn ($u) => $u['tuition'] === null);
+        $place = fn (array $u) => e(implode(', ', array_unique(array_filter([$u['city'], $u['province']]))));
+
+        $html = '<h1>MBBS in China</h1><p>'.e($g['intro']).'</p>'.$sections($g['before']);
+        $html .= '<h2>'.e($g['fees']['h']).'</h2>';
+        foreach ($g['fees']['p'] as $p) {
+            $html .= '<p>'.e($p).'</p>';
+        }
+        if ($priced) {
+            $html .= '<table><thead><tr><th>University</th><th>City</th><th>Tuition per year (CNY)</th></tr></thead><tbody>';
+            foreach ($priced as $u) {
+                $html .= '<tr><td>'.$this->link('/site/universities/'.$u['slug'], $u['name']).'</td><td>'.$place($u).'</td><td>'.number_format($u['tuition']).'</td></tr>';
+            }
+            $html .= '</tbody></table>';
+        }
+        if ($g['fees']['unpriced']) {
+            $html .= '<p>'.e($g['fees']['unpriced']).'</p>';
+        }
+        if ($unpriced) {
+            $html .= '<h2>'.($priced ? 'Other approved universities' : 'Approved universities').'</h2>'
+                .$this->ul(array_map(fn ($u) => $this->link('/site/universities/'.$u['slug'], $u['name']).', '.$place($u), $unpriced));
+        }
+        $html .= $sections($g['after']);
+        if ($g['links']) {
+            $html .= '<h2>More MBBS in China guides</h2>'.$this->ul(array_map(fn ($l) => $this->link($l['path'], $l['title']), $g['links']));
+        }
+
+        return $html.($g['updated'] ? '<p>Last reviewed '.e($g['updated']).'.</p>' : '')
             .'<p>'.$this->link('/site/study-plan', 'Get a free study plan').' · '.$this->link('/site/contact', 'Talk to a counselor').'</p>';
     }
 
