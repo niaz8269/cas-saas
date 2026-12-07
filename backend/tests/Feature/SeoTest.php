@@ -133,7 +133,15 @@ it('leads MBBS-approved universities with "MBBS in China", never cuts a long nam
     expect($long)->toContain('<title>MBBS in China - North China University of Science and Technology')
         ->and($long)->toContain('content="MBBS in China at North China University of Science and Technology');
 
-    expect(get('/site/universities/plain-uni')->getContent())->toContain('<title>Plain Uni: Programs, Fees &amp; Application Dates');
+    $plain = Program::factory()->create(['university_id' => University::where('slug', 'plain-uni')->value('id'), 'name' => 'Software Engineering', 'level' => 'bachelor', 'teaching_language' => 'English', 'status' => 'active', 'registry_only' => true]);
+    expect(get('/site/universities/plain-uni')->getContent())
+        ->toContain('<title>Plain Uni: Majors, Admission &amp; Scholarships')
+        ->toContain('content="Plain Uni in Dalian: 1 major registered with China&#039;s Ministry of Education.');
+
+    $plain->update(['registry_only' => false]);
+    expect(get('/site/universities/plain-uni')->getContent())
+        ->toContain('<title>Plain Uni Admission: Programs, Fees &amp; Deadlines')
+        ->toContain('content="Plain Uni in Dalian: 1 program for international students, 1 taught in English. Fees, scholarships and how to apply."');
 });
 
 it('prints questions and FAQ data on the main pages, university pages, city pages and posts', function () {
