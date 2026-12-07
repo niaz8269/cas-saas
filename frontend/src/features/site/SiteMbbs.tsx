@@ -35,6 +35,7 @@ export default function SiteMbbs() {
   const faq = t("mbbs.faq", { returnObjects: true }) as { q: string; a: string }[]
   const priced = guide?.universities.filter((u) => u.tuition !== null) ?? []
   const unpriced = guide?.universities.filter((u) => u.tuition === null) ?? []
+  const byName = [...(guide?.universities ?? [])].sort((x, y) => x.name.localeCompare(y.name))
   const place = (u: { city: string | null; province: string | null }) => [...new Set([u.city, u.province].filter(Boolean))].join(", ")
 
   useSeo({
@@ -103,13 +104,36 @@ export default function SiteMbbs() {
             )}
           </section>
 
+          {guide.deadlines.items.length > 0 && (
+            <section className="max-w-3xl space-y-3 text-sm leading-relaxed text-foreground/90">
+              <h2 className="text-lg font-semibold text-cas-navy">{guide.deadlines.h}</h2>
+              {guide.deadlines.p.map((para) => <p key={para}>{para}</p>)}
+              <ul className="list-disc space-y-1.5 pl-5">
+                {guide.deadlines.items.map((d) => (
+                  <li key={d.slug + d.intake}><Link to={`/site/universities/${d.slug}`} className="text-cas-navy hover:underline">{d.name}</Link>: {d.intake}, closes {d.date}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           <Sections sections={guide.after} />
+
+          <section className="max-w-3xl space-y-3 text-sm leading-relaxed text-foreground/90">
+            <h2 className="text-lg font-semibold text-cas-navy">{guide.profiles.h}</h2>
+            {guide.profiles.p.map((para) => <p key={para}>{para}</p>)}
+            {byName.map((u) => (
+              <div key={u.slug}>
+                <h3 className="font-semibold"><Link to={`/site/universities/${u.slug}`} className="text-cas-navy hover:underline">{u.name} MBBS</Link></h3>
+                <p className="mt-1">{u.profile}</p>
+              </div>
+            ))}
+          </section>
         </>
       )}
 
       <article className="max-w-3xl space-y-3 text-sm leading-relaxed text-foreground/90">
         <h2 className="text-lg font-semibold text-cas-navy">{t("mbbs.faqTitle")}</h2>
-        {faq.map((f) => (
+        {[...faq, ...(guide?.faq ?? [])].map((f) => (
           <div key={f.q}>
             <h3 className="font-semibold text-foreground">{f.q}</h3>
             <p className="mt-1">{f.a}</p>
