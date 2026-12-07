@@ -100,8 +100,10 @@ class MbbsGuide
         $place = implode(', ', array_unique(array_filter([$u->city, $u->province])));
         $text = $u->name.' is a '.($u->institution_type ? strtolower($u->institution_type).' ' : '').'university'.($place ? ' in '.$place : '')
             .($u->founded_year ? ', founded in '.$u->founded_year : '').'.';
-        if ($u->student_count) {
-            $text .= ' It has about '.number_format((int) round($u->student_count, -2)).' students.';
+        // The catalog stores the student number as text ("18,740", sometimes with a note); only a plain number is used.
+        $students = (string) preg_replace('/[,\s]/', '', (string) $u->student_count);
+        if (ctype_digit($students) && (int) $students >= 100) {
+            $text .= ' It has about '.number_format((int) round((int) $students, -2)).' students.';
         }
         if ($u->nearest_airport) {
             $text .= ' The nearest airport is '.$u->nearest_airport.'.';

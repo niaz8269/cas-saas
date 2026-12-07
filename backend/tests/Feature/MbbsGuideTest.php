@@ -31,7 +31,7 @@ it('builds the MBBS in China guide from the catalog: fee table, ranges and writt
 
     Intake::create(['university_id' => $cheap->id, 'name' => 'Autumn intake', 'application_deadline' => now()->addMonths(3)->toDateString(), 'status' => 'open']);
     Intake::create(['university_id' => $dear->id, 'name' => 'Old intake (closed)', 'application_deadline' => '2026-03-01', 'status' => 'closed']);
-    $cheap->update(['institution_type' => 'Public', 'founded_year' => 1912, 'student_count' => 18740, 'nearest_airport' => 'Nantong Xingdong (NTG)']);
+    $cheap->update(['institution_type' => 'Public', 'founded_year' => 1912, 'student_count' => '18,740', 'nearest_airport' => 'Nantong Xingdong (NTG)']);
 
     $data = getJson('/api/v1/public/mbbs-guide')->assertOk()->json('data');
     expect(array_column($data['universities'], 'slug'))->toBe(['cheap-med', 'dear-med', 'hidden-med'])
