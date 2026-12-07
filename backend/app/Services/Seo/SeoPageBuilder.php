@@ -287,7 +287,12 @@ class SeoPageBuilder
         $next = $intakes->first(fn ($i) => $i->application_deadline && $i->application_deadline->isFuture())?->application_deadline;
 
         $options = match (true) {
-            (bool) $u->moe_listed => ['MBBS in China at '.$u->name.($place ? ', '.$place : '').': approved by the Ministry of Education for English-taught MBBS. Tuition, application dates and how to apply.'],
+            (bool) $u->moe_listed => [
+                'MBBS in China at '.$u->name.($place ? ', '.$place : '').': approved by the Ministry of Education for English-taught MBBS. Tuition, application dates and how to apply.',
+                'MBBS in China at '.$u->name.($u->city ? ', '.$u->city : '').': approved by the Ministry of Education for English-taught MBBS. Tuition, dates and how to apply.',
+                'MBBS in China at '.$u->name.': approved by the Ministry of Education for English-taught MBBS. Tuition, dates and how to apply.',
+                'MBBS in China at '.$u->name.': approved for English-taught MBBS. Tuition, dates and how to apply.',
+            ],
             $confirmed > 0 => array_map(fn ($facts) => $where.': '.$confirmed.' program'.($confirmed === 1 ? '' : 's').' for international students'.$facts.'. Fees, scholarships and how to apply.', [
                 ($english ? ', '.$english.' taught in English' : '').($next ? '. Applications close '.$next->format('j M Y') : ''),
                 $next ? '. Applications close '.$next->format('j M Y') : '',
